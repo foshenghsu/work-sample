@@ -1,0 +1,564 @@
+<title>FoSheng Hsu Selected Work</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap">
+<style>
+/* Layout: one reading column. The career is drawn the way a genome browser draws a locus
+   (a year axis with stacked tracks), then listed as numbered stops, then the work sample. */
+:root {
+  --bg: #F6F8FC;
+  --surface: #FFFFFF;
+  --fg: #121A2B;
+  --muted: #566178;
+  --rule: #D5DCE8;
+  --accent: #1F4FD8;        /* the blue of an electron density map */
+  --accent-soft: #E3EAFB;
+  --product: #0B7F63;       /* the green of difference density: what was added */
+  --on-accent: #FFFFFF;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D121C; --surface: #151C2A; --fg: #E7EBF3; --muted: #9AA5B8; --rule: #2A3446;
+    --accent: #8AA9FF; --accent-soft: #1B2740; --product: #55D3AD; --on-accent: #0D121C;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D121C; --surface: #151C2A; --fg: #E7EBF3; --muted: #9AA5B8; --rule: #2A3446;
+  --accent: #8AA9FF; --accent-soft: #1B2740; --product: #55D3AD; --on-accent: #0D121C;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+a { color: var(--accent); text-underline-offset: 0.18em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.15; margin: 0; }
+h1, h2 { font-family: var(--font-display); }
+h1 { font-size: clamp(2.125rem, 5vw, 3rem); font-weight: 700; letter-spacing: -0.015em; }
+h2 { font-size: 1.625rem; font-weight: 600; letter-spacing: -0.01em; }
+h3 { font-family: var(--font-body); font-size: 1.0625rem; font-weight: 600; }
+p { margin: 0; max-width: 65ch; }
+.data { font-family: var(--font-data); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+
+/* Header */
+.head { display: flex; flex-direction: column; gap: 0.75rem; }
+.draft {
+  align-self: flex-start;
+  font-family: var(--font-data); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--muted); border: 1px dashed var(--rule); padding: 0.15rem 0.5rem; border-radius: 3px;
+}
+.lede { font-size: 1.1875rem; line-height: 1.45; }
+.path { color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+
+/* Sections */
+section { display: flex; flex-direction: column; gap: 1.25rem; }
+.sec-head { display: flex; flex-direction: column; gap: 0.4rem; }
+
+/* Structure viewer */
+.structure { display: flex; flex-direction: column; gap: 0.75rem; }
+.viewer-frame {
+  position: relative;
+  height: 20rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+}
+@media (max-width: 34rem) { .viewer-frame { height: 15rem; } }
+.viewer-mount { position: absolute; inset: 0; }
+.viewer-status {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  padding: 1rem; text-align: center;
+  font-family: var(--font-data); font-size: 0.8125rem; color: var(--muted);
+  pointer-events: none;
+}
+.struct-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.struct-tab {
+  font-family: var(--font-data); font-size: 0.8125rem;
+  padding: 0.32rem 0.62rem;
+  border: 1px solid var(--rule); border-radius: 4px;
+  background: var(--surface); color: var(--muted);
+  cursor: pointer;
+}
+.struct-tab:hover { color: var(--fg); }
+.struct-tab[aria-pressed="true"] {
+  background: var(--accent); color: var(--on-accent); border-color: var(--accent);
+}
+.struct-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.struct-role { color: var(--muted); }
+
+/* Track figure */
+.figure {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow-x: auto;
+}
+.figure svg { display: block; width: 100%; min-width: 46rem; height: auto; }
+.t-axis { stroke: var(--rule); stroke-width: 1; }
+.t-grid { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 2 4; }
+.t-year { fill: var(--muted); font-family: var(--font-data); font-size: 11px; text-anchor: middle; }
+.t-name { fill: var(--muted); font-family: var(--font-data); font-size: 11px; }
+.t-seg { fill: var(--accent); }
+.t-seg-product { fill: var(--product); }
+.t-num { fill: var(--on-accent); font-family: var(--font-data); font-size: 12px; font-weight: 500; text-anchor: middle; }
+.t-label { fill: var(--fg); font-family: var(--font-body); font-size: 11.5px; text-anchor: middle; }
+.t-label-end { fill: var(--fg); font-family: var(--font-body); font-size: 11.5px; text-anchor: end; }
+.t-paper-first { fill: var(--accent); stroke: var(--accent); stroke-width: 1.5; }
+.t-paper { fill: var(--surface); stroke: var(--accent); stroke-width: 1.5; }
+.t-struct { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.t-note { fill: var(--muted); font-family: var(--font-body); font-size: 11px; }
+.caption { font-size: 0.875rem; color: var(--muted); }
+
+/* Stops */
+.stops { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.stop {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.25rem 1.25rem;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--rule);
+}
+.stop:last-child { border-bottom: 1px solid var(--rule); }
+.stop-key { display: flex; flex-direction: column; gap: 0.15rem; }
+.stop-num {
+  font-family: var(--font-data); font-size: 0.8125rem; font-weight: 500;
+  color: var(--on-accent); background: var(--accent);
+  width: 1.5rem; height: 1.5rem; display: grid; place-items: center; border-radius: 3px;
+}
+.stop-num.is-product { background: var(--product); }
+.stop-body { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.stop-where { color: var(--muted); font-size: 0.9375rem; }
+.stop-out { font-size: 0.9375rem; }
+@media (max-width: 34rem) {
+  .stop { grid-template-columns: minmax(0, 1fr); }
+  .stop-key { flex-direction: row; align-items: center; gap: 0.6rem; }
+}
+
+/* Work sample */
+.steps { display: flex; flex-direction: column; gap: 1.1rem; }
+.step { display: flex; flex-direction: column; gap: 0.3rem; }
+.table-scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 38rem; font-size: 0.9375rem; }
+th, td { text-align: left; padding: 0.6rem 0.85rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tbody tr:last-child td { border-bottom: 0; }
+th { font-family: var(--font-data); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+td.num { font-family: var(--font-data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.verdict { font-family: var(--font-data); font-size: 0.8125rem; white-space: nowrap; }
+.verdict.fail { color: var(--muted); }
+.verdict.pass { color: var(--product); }
+
+footer { border-top: 1px solid var(--rule); padding-top: 1.25rem; font-size: 0.875rem; color: var(--muted); }
+</style>
+
+<div class="wrap">
+
+  <header class="head">
+    <h1>FoSheng Hsu, Ph.D.</h1>
+    <p class="lede">I shipped an AI product that practicing attorneys use in live consultations, and I built the evaluation gate that decides what ships.</p>
+    <p class="path">My work has run from bacterial secretion systems and crystal structures through ALS neurons, a mitochondrial base editor, cancer cell therapy and an Alzheimer&rsquo;s diagnostic to software. Based in Seattle.</p>
+    <div class="links">
+      <a href="https://github.com/foshenghsu">github.com/foshenghsu</a>
+      <a href="https://www.linkedin.com/in/foshenghsu">linkedin.com/in/foshenghsu</a>
+    </div>
+  </header>
+
+  <section class="structure" aria-labelledby="struct-h">
+    <div class="sec-head">
+      <h2 id="struct-h">Structures I solved and collaborated on</h2>
+      <p class="muted">Eight entries in the Protein Data Bank, from four projects, with my role on each. When I think about what a structural biologist needs from a tool, this is the work I am thinking about. Pick one; drag to rotate.</p>
+    </div>
+    <div class="struct-tabs" role="group" aria-label="Choose a structure">
+      <button class="struct-tab" type="button" data-id="4FYE" aria-pressed="true">4FYE</button>
+      <button class="struct-tab" type="button" data-id="4FYF" aria-pressed="false">4FYF</button>
+      <button class="struct-tab" type="button" data-id="4FYG" aria-pressed="false">4FYG</button>
+      <button class="struct-tab" type="button" data-id="4TRG" aria-pressed="false">4TRG</button>
+      <button class="struct-tab" type="button" data-id="4TRH" aria-pressed="false">4TRH</button>
+      <button class="struct-tab" type="button" data-id="4XUU" aria-pressed="false">4XUU</button>
+      <button class="struct-tab" type="button" data-id="6U08" aria-pressed="false">6U08</button>
+      <button class="struct-tab" type="button" data-id="7JTU" aria-pressed="false">7JTU</button>
+    </div>
+    <div class="viewer-frame">
+      <div class="viewer-mount" id="viewer-mount"></div>
+      <div class="viewer-status" id="viewer-status">Loading structure&hellip;</div>
+    </div>
+    <p class="caption" id="struct-caption">
+      <a href="https://www.rcsb.org/structure/4FYE">4FYE</a> — <i>Legionella</i> SidF, a phosphoinositide phosphatase, at 2.41 Å.
+      <span class="struct-role">First author and first depositor · <a href="https://doi.org/10.1073/pnas.1207903109">PNAS 2012</a></span>
+    </p>
+  </section>
+
+  <section aria-labelledby="product-h">
+    <div class="sec-head">
+      <h2 id="product-h">The users, their problem, and what I built</h2>
+      <p class="muted">JurisBrain is a real-time assistant for practicing attorneys. I co-founded it and learned to code to build it.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <h3>The problem</h3>
+        <p>An attorney in a client consultation needs the answer while the client is still in the room. Research done afterwards arrives too late to change what was said.</p>
+      </div>
+      <div class="step">
+        <h3>How I learned what they needed</h3>
+        <p>Two design partners, and more than fifty demos so far, in person and virtually. The team is aiming for a hundred by the middle of 2027. I sat in those sessions, watched where attorneys hesitated, and turned what came back into the requirements and the release roadmap.</p>
+      </div>
+      <div class="step">
+        <h3>What we shipped</h3>
+        <p>Seven practice areas were planned; we shipped one of them first, so that attorneys had something usable in real consultations while the rest were still drafts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sample-h">
+    <div class="sec-head">
+      <h2 id="sample-h">Work sample: does the model do the analysis, or remember the answer?</h2>
+      <p>I wrote an evaluation task for AI models, using peptide binding scores from my own tool. The first version failed a check I ran on it.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <h3>The task</h3>
+        <p>A tumor antigen is cut into overlapping peptides. Each peptide gets a predicted binding score against a panel of HLA types. The model receives the score table and must answer three questions, each with one correct number.</p>
+      </div>
+      <div class="step">
+        <h3>The check</h3>
+        <p>Before trusting a task, I give the model the questions without the data. If it still answers correctly, the task does not require the data.</p>
+      </div>
+      <div class="step">
+        <h3>What the check found</h3>
+        <p>Version 1 used NY-ESO-1, a well-studied antigen, with its name removed. All three runs identified the antigen from a single peptide sequence. One run then worked out the correct top peptide from binding-motif rules alone and put its predicted score at 20 nM. The score in the table was 21.4 nM.</p>
+      </div>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Version</th><th>Antigen</th><th>Runs without data</th><th>Best result without data</th><th>Verdict</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Well studied (NY-ESO-1), name removed</td>
+            <td class="num">3</td>
+            <td>2 of 3 answers correct in one run</td>
+            <td><span class="verdict fail">Retired</span></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>No published epitope; questions need counts across the whole table</td>
+            <td class="num">4</td>
+            <td>0 of 3 answers; all four runs declined to answer</td>
+            <td><span class="verdict pass">Kept</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <h3>What I changed</h3>
+        <p>Removing an antigen's name does not hide it, because one peptide sequence identifies it. Questions of the form "which peptide is best" can be reasoned out from memory. Questions that need a count or a rank across the whole table cannot. Version 2 uses an antigen with no published epitope and count-type questions. With the data, two separate solver runs reached the same three answers.</p>
+      </div>
+      <div class="step">
+        <h3>What is still weak</h3>
+        <p>Both solver runs passed version 2. So the task is not obviously leaky, but it does not yet show where a model fails. This is a pilot, not a benchmark.</p>
+      </div>
+    </div>
+    <p class="caption">Runs were made with Claude, through Claude Code, on 30 November 2026.</p>
+  </section>
+
+  <section aria-labelledby="track-h">
+    <div class="sec-head">
+      <h2 id="track-h">Career, drawn as a track</h2>
+      <p class="muted">The marks below show what each one produced.</p>
+    </div>
+
+    <div class="figure" role="img" aria-label="Timeline from 2007 to 2026 with seven numbered blocks: secretion systems 2007 to 2009, crystal structures 2009 to 2015, ALS neurons 2015 to 2018, base editor 2018 to 2021, cell therapy 2021 to 2023, diagnostics 2024 to 2026, and AI product from late 2025. Nine papers and five deposited structures are marked.">
+      <svg viewBox="0 0 920 248" xmlns="http://www.w3.org/2000/svg">
+        <!-- year axis: x = 110 + (year - 2007) * 39.5 -->
+        <g>
+          <line class="t-grid" x1="110" y1="34" x2="110" y2="232"/>
+          <line class="t-grid" x1="189" y1="34" x2="189" y2="232"/>
+          <line class="t-grid" x1="268" y1="34" x2="268" y2="232"/>
+          <line class="t-grid" x1="347" y1="34" x2="347" y2="232"/>
+          <line class="t-grid" x1="426" y1="34" x2="426" y2="232"/>
+          <line class="t-grid" x1="505" y1="34" x2="505" y2="232"/>
+          <line class="t-grid" x1="584" y1="34" x2="584" y2="232"/>
+          <line class="t-grid" x1="663" y1="34" x2="663" y2="232"/>
+          <line class="t-grid" x1="742" y1="34" x2="742" y2="232"/>
+          <line class="t-grid" x1="821" y1="34" x2="821" y2="232"/>
+          <line class="t-grid" x1="900" y1="34" x2="900" y2="232"/>
+          <line class="t-axis" x1="110" y1="34" x2="900" y2="34"/>
+          <text class="t-year" x="110" y="22">2007</text>
+          <text class="t-year" x="189" y="22">2009</text>
+          <text class="t-year" x="268" y="22">2011</text>
+          <text class="t-year" x="347" y="22">2013</text>
+          <text class="t-year" x="426" y="22">2015</text>
+          <text class="t-year" x="505" y="22">2017</text>
+          <text class="t-year" x="584" y="22">2019</text>
+          <text class="t-year" x="663" y="22">2021</text>
+          <text class="t-year" x="742" y="22">2023</text>
+          <text class="t-year" x="821" y="22">2025</text>
+          <text class="t-year" x="896" y="22">2027</text>
+        </g>
+
+        <!-- track: field -->
+        <text class="t-name" x="12" y="71">Field</text>
+        <rect class="t-seg" x="110" y="52" width="101" height="30" rx="3"/>
+        <rect class="t-seg" x="213.5" y="52" width="227" height="30" rx="3"/>
+        <rect class="t-seg" x="443" y="52" width="116" height="30" rx="3"/>
+        <rect class="t-seg" x="561.5" y="52" width="100" height="30" rx="3"/>
+        <rect class="t-seg" x="667" y="52" width="98.5" height="30" rx="3"/>
+        <rect class="t-seg" x="801.5" y="52" width="78.5" height="30" rx="3"/>
+        <text class="t-num" x="160.5" y="71">1</text>
+        <text class="t-num" x="327" y="71">2</text>
+        <text class="t-num" x="501" y="71">3</text>
+        <text class="t-num" x="611.5" y="71">4</text>
+        <text class="t-num" x="716" y="71">5</text>
+        <text class="t-num" x="840.5" y="71">6</text>
+        <text class="t-label" x="160.5" y="100">Secretion systems</text>
+        <text class="t-label" x="327" y="100">Crystal structures</text>
+        <text class="t-label" x="501" y="100">ALS neurons</text>
+        <text class="t-label" x="611.5" y="100">Base editor</text>
+        <text class="t-label" x="716" y="100">Cell therapy</text>
+        <text class="t-label" x="840.5" y="100">Diagnostics</text>
+
+        <!-- track: papers (filled = first author) -->
+        <text class="t-name" x="12" y="139">Papers</text>
+        <rect class="t-paper-first" x="198" y="126" width="5" height="18"/>
+        <rect class="t-paper-first" x="228" y="126" width="5" height="18"/>
+        <rect class="t-paper-first" x="329" y="126" width="5" height="18"/>
+        <rect class="t-paper-first" x="404" y="126" width="5" height="18"/>
+        <rect class="t-paper-first" x="435" y="126" width="5" height="18"/>
+        <rect class="t-paper-first" x="555" y="126" width="5" height="18"/>
+        <rect class="t-paper" x="641" y="126" width="5" height="18"/>
+        <rect class="t-paper" x="663" y="126" width="5" height="18"/>
+        <rect class="t-paper" x="718" y="126" width="5" height="18"/>
+
+        <!-- track: deposited structures -->
+        <text class="t-name" x="12" y="177">Structures</text>
+        <rect class="t-struct" x="325" y="166" width="13" height="13" transform="rotate(45 331.5 172.5)"/>
+        <rect class="t-struct" x="400" y="166" width="13" height="13" transform="rotate(45 406.5 172.5)"/>
+        <text class="t-note" x="346" y="177">3</text>
+        <text class="t-note" x="421" y="177">2</text>
+
+        <!-- track: software -->
+        <text class="t-name" x="12" y="215">Software</text>
+        <rect class="t-seg-product" x="859" y="198" width="38" height="26" rx="3"/>
+        <text class="t-num" x="878" y="215">7</text>
+        <text class="t-label-end" x="851" y="215">AI product</text>
+      </svg>
+    </div>
+    <p class="caption">Filled bars are first-author or co-first-author papers; open bars are co-authored papers. Diamonds are crystal structures deposited in the Protein Data Bank, with the count beside each.</p>
+  </section>
+
+  <section aria-labelledby="stops-h">
+    <div class="sec-head">
+      <h2 id="stops-h">Six fields at the bench, then software</h2>
+      <p class="muted">Each one taught me a different way a result can be wrong.</p>
+    </div>
+    <ol class="stops">
+      <li class="stop">
+        <div class="stop-key"><span class="stop-num">1</span><span class="data muted">2007–2009</span></div>
+        <div class="stop-body">
+          <h3>Bacterial secretion systems</h3>
+          <p class="stop-where">University of Washington, Mougous lab. Research technician.</p>
+          <p>How <i>Pseudomonas aeruginosa</i> switches on its type VI secretion system and uses it against other bacteria.</p>
+          <p class="stop-out"><a href="https://doi.org/10.1111/j.1365-2958.2009.06701.x">Molecular Microbiology 2009</a> (first author) · <a href="https://doi.org/10.1016/j.chom.2009.12.007">Cell Host &amp; Microbe 2010</a> (co-first author)</p>
+        </div>
+      </li>
+      <li class="stop">
+        <div class="stop-key"><span class="stop-num">2</span><span class="data muted">2009–2015</span></div>
+        <div class="stop-body">
+          <h3>Crystal structures of bacterial effector proteins</h3>
+          <p class="stop-where">Cornell University, Mao lab. Ph.D. in Biochemistry, Molecular and Cell Biology.</p>
+          <p>Solved the structures of two <i>Legionella</i> proteins by X-ray crystallography and showed what each one does inside a host cell. One defined a new family of ubiquitin ligases.</p>
+          <p class="stop-out"><a href="https://doi.org/10.1073/pnas.1207903109">PNAS 2012</a> (first author; structures <a href="https://www.rcsb.org/structure/4FYE">4FYE</a>, <a href="https://www.rcsb.org/structure/4FYF">4FYF</a>, <a href="https://www.rcsb.org/structure/4FYG">4FYG</a>) · <a href="https://doi.org/10.1073/pnas.1402605111">PNAS 2014</a> (first author; structures <a href="https://www.rcsb.org/structure/4TRG">4TRG</a>, <a href="https://www.rcsb.org/structure/4TRH">4TRH</a>) · <a href="https://doi.org/10.1083/jcb.201408027">Journal of Cell Biology 2015</a> (first author)</p>
+        </div>
+      </li>
+      <li class="stop">
+        <div class="stop-key"><span class="stop-num">3</span><span class="data muted">2015–2018</span></div>
+        <div class="stop-body">
+          <h3>ALS biology in human neurons</h3>
+          <p class="stop-where">Max Planck Institute of Molecular Cell Biology and Genetics, Dresden, Zerial lab. Postdoctoral scientist.</p>
+          <p>Used neurons grown from human stem cells to find a protective signaling pathway that depends on Alsin, a protein linked to ALS.</p>
+          <p class="stop-out"><a href="https://doi.org/10.7554/eLife.32282">eLife 2018</a> (first author)</p>
+        </div>
+      </li>
+      <li class="stop">
+        <div class="stop-key"><span class="stop-num">4</span><span class="data muted">2018–2021</span></div>
+        <div class="stop-body">
+          <h3>A bacterial toxin that became a base editor</h3>
+          <p class="stop-where">University of Washington and HHMI, Mougous lab. Postdoctoral scientist, then research scientist.</p>
+          <p>Worked on a bacterial deaminase toxin. With the Liu lab it became a CRISPR-free base editor for mitochondrial DNA. The same enzyme became 3D-seq, a method that maps where proteins bind DNA in living bacteria.</p>
+          <p class="stop-out"><a href="https://doi.org/10.1038/s41586-020-2477-4">Nature 2020</a> · <a href="https://doi.org/10.7554/eLife.62967">eLife 2021</a> · <a href="https://doi.org/10.1038/s41564-022-01133-9">Nature Microbiology 2022</a></p>
+        </div>
+      </li>
+      <li class="stop">
+        <div class="stop-key"><span class="stop-num">5</span><span class="data muted">2021–2023</span></div>
+        <div class="stop-body">
+          <h3>Cancer cell therapy</h3>
+          <p class="stop-where">2seventy bio, then Affini-T Therapeutics, Seattle.</p>
+          <p>Led T cell receptor discovery: pooled library screens, single-cell sequencing, and binding-prediction models to choose what to test.</p>
+        </div>
+      </li>
+      <li class="stop">
+        <div class="stop-key"><span class="stop-num">6</span><span class="data muted">2024–2026</span></div>
+        <div class="stop-body">
+          <h3>A blood test for Alzheimer's disease</h3>
+          <p class="stop-where">AltPep, Seattle. Senior scientist.</p>
+          <p>Lead scientist on a peptide-based diagnostic, from discovery through preparation of the FDA submission.</p>
+        </div>
+      </li>
+      <li class="stop">
+        <div class="stop-key"><span class="stop-num is-product">7</span><span class="data muted">2025–now</span></div>
+        <div class="stop-body">
+          <h3>Building AI tools for attorneys and scientists</h3>
+          <p class="stop-where">JurisBrain, co-founder.</p>
+          <p>Every change to a prompt, a model or the retrieval is replayed against recorded test consultations before release.</p>
+          <p class="stop-out"><a href="https://github.com/foshenghsu/epitope-rank">epitope-rank</a>, an open-source tool that ranks peptide candidates against an HLA panel</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <footer>
+    Built with Claude Code. Draft of 2 December 2026.
+  </footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.2/3Dmol-min.js"></script>
+<script>
+(function () {
+  var STRUCTURES = {
+    '4FYE': {
+      name: '<i>Legionella</i> SidF, a phosphoinositide phosphatase', res: '2.41 Å',
+      role: 'First author and first depositor', paper: 'PNAS 2012',
+      doi: 'https://doi.org/10.1073/pnas.1207903109'
+    },
+    '4FYF': {
+      name: 'SidF bound to its substrate', res: '2.42 Å',
+      role: 'First author and first depositor', paper: 'PNAS 2012',
+      doi: 'https://doi.org/10.1073/pnas.1207903109'
+    },
+    '4FYG': {
+      name: 'SidF, a second substrate complex', res: '2.82 Å',
+      role: 'First author and first depositor', paper: 'PNAS 2012',
+      doi: 'https://doi.org/10.1073/pnas.1207903109'
+    },
+    '4TRG': {
+      name: 'The SNL domain of <i>Legionella</i> SidC', res: '2.59 Å',
+      role: 'First author and first depositor', paper: 'PNAS 2014',
+      doi: 'https://doi.org/10.1073/pnas.1402605111'
+    },
+    '4TRH': {
+      name: 'SidC, which defined a new family of ubiquitin ligases', res: '2.03 Å',
+      role: 'First author and first depositor', paper: 'PNAS 2014',
+      doi: 'https://doi.org/10.1073/pnas.1402605111'
+    },
+    '4XUU': {
+      name: 'The hSac2 domain of human phosphoinositide phosphatase Sac2', res: '2.62 Å',
+      role: 'Depositor with my PhD advisor', paper: 'Journal of Cell Biology 2015',
+      doi: 'https://doi.org/10.1083/jcb.201408027'
+    },
+    '6U08': {
+      name: 'The DddA cytidine deaminase toxin with its immunity protein, the enzyme behind mitochondrial base editing', res: '2.49 Å',
+      role: 'Collaborator', paper: 'Nature 2020',
+      doi: 'https://doi.org/10.1038/s41586-020-2477-4'
+    },
+    '7JTU': {
+      name: 'A double-stranded-DNA cytidine deaminase toxin from <i>Pseudomonas syringae</i>', res: '3.00 Å',
+      role: 'Co-author and co-depositor', paper: 'eLife 2021',
+      doi: 'https://doi.org/10.7554/eLife.62967'
+    }
+  };
+
+  var mount = document.getElementById('viewer-mount');
+  var status = document.getElementById('viewer-status');
+  var caption = document.getElementById('struct-caption');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.struct-tab'));
+  var cache = {};
+  var viewer = null;
+  var current = null;
+
+  function note(msg) {
+    if (!status) { return; }
+    status.textContent = msg;
+    status.style.display = '';
+  }
+  function hideNote() { if (status) { status.style.display = 'none'; } }
+
+  if (!window.$3Dmol || !mount) {
+    note('Structure viewer unavailable — the entries are linked below.');
+    return;
+  }
+
+  function describe(id) {
+    var s = STRUCTURES[id];
+    if (!caption || !s) { return; }
+    caption.innerHTML =
+      '<a href="https://www.rcsb.org/structure/' + id + '">' + id + '</a> — ' +
+      s.name + ', at ' + s.res + '. <span class="struct-role">' + s.role +
+      ' · <a href="' + s.doi + '">' + s.paper + '</a></span>';
+  }
+
+  function draw(id, text) {
+    if (!viewer) { viewer = $3Dmol.createViewer(mount, { backgroundAlpha: 0 }); }
+    viewer.clear();
+    viewer.addModel(text, 'pdb');
+    viewer.setStyle({}, { cartoon: { color: 'spectrum' } });
+    viewer.zoomTo();
+    viewer.render();
+    hideNote();
+  }
+
+  function show(id) {
+    if (id === current) { return; }
+    current = id;
+    tabs.forEach(function (t) {
+      t.setAttribute('aria-pressed', String(t.getAttribute('data-id') === id));
+    });
+    describe(id);
+    if (cache[id]) { draw(id, cache[id]); return; }
+    note('Loading ' + id + '…');
+    fetch(id + '-min.txt')
+      .then(function (r) { if (!r.ok) { throw new Error(String(r.status)); } return r.text(); })
+      .then(function (text) {
+        cache[id] = text;
+        if (current === id) { draw(id, text); }
+      })
+      .catch(function () {
+        if (current === id) { note('Could not load ' + id + ' — the entry is linked below.'); }
+      });
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { show(t.getAttribute('data-id')); });
+  });
+
+  show('4FYE');
+})();
+</script>
